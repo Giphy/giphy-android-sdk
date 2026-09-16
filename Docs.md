@@ -400,7 +400,7 @@ override fun handle(imagePipelineConfigBuilder: ImagePipelineConfig.Builder) {
 - [Fresco](https://github.com/facebook/fresco): GIF/WebP playback <br>
 - *Removed starting from SDK v2.2.0* [ExoPlayer](https://github.com/google/ExoPlayer): Clip playback <br>
 - [Timber](https://github.com/JakeWharton/timber): Logger <br>
-- [Lottie](https://github.com/JakeWharton/timber): Animations <br>
+- [Lottie](https://github.com/airbnb/lottie-android): Animations <br>
 
 #### *Buttons*
 
