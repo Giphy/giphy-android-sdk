@@ -120,7 +120,7 @@ fun FeedItem(media: Media, index: Int) {
 
 @Composable
 fun EmbeddedViewDemo(onMediaSelected: (Media) -> Unit) {
-    val yourAPIKey = "NOT_A_VALID_KEY"
+    val yourAPIKey = BuildConfig.GIPHY_API_KEY
     var showView by rememberSaveable { mutableStateOf(false) }
     var offset by rememberSaveable { mutableFloatStateOf(0f) }
     val configuration = LocalConfiguration.current

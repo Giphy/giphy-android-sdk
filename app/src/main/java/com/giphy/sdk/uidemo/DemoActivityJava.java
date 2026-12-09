@@ -28,7 +28,7 @@ public class DemoActivityJava extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        Giphy.INSTANCE.configure(DemoActivityJava.this, "YOUR_API_KEY", false);
+        Giphy.INSTANCE.configure(DemoActivityJava.this, BuildConfig.GIPHY_API_KEY, false);
         binding = ActivityDemoJavaBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 

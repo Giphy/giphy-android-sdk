@@ -32,7 +32,7 @@ class VideoPlayerDemoActivity : AppCompatActivity() {
     var messageItems = ArrayList<FeedDataItem>()
 
     // TODO: Set a valid API KEY
-    val YOUR_API_KEY = INVALID_KEY
+    val YOUR_API_KEY = com.giphy.sdk.uidemo.BuildConfig.GIPHY_API_KEY
 
     val player: VideoPlayer = createVideoPlayer()
     private var videoPlaybackSetting = VideoPlayerSettingsDialogFragment.VideoPlaybackSetting.inline

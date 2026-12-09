@@ -3,8 +3,17 @@ apply plugin: "kotlin-android"
 apply plugin: "kotlin-parcelize"
 apply plugin: "org.jetbrains.kotlin.plugin.compose"
 
+// Local demo credentials stay out of version control.
+def demoProperties = new Properties()
+def demoPropertiesFile = rootProject.file("local.properties")
+if (demoPropertiesFile.exists()) {
+    demoPropertiesFile.withInputStream { demoProperties.load(it) }
+}
+def demoApiKey = providers.gradleProperty("giphyApiKey")
+    .getOrElse(demoProperties.getProperty("giphy.apiKey", "NOT_A_VALID_KEY"))
+
 android {
-    compileSdkVersion 35
+    compileSdkVersion 36
     defaultConfig {
         applicationId "com.giphy.sdk.uidemo"
         minSdkVersion 21
@@ -12,6 +21,7 @@ android {
         versionCode 1
         versionName "1.0"
         multiDexEnabled true
+        buildConfigField "String", "GIPHY_API_KEY", groovy.json.JsonOutput.toJson(demoApiKey)
     }
 
     compileOptions {
@@ -25,13 +35,17 @@ android {
     namespace = "com.giphy.sdk.uidemo"
 
     buildFeatures {
+        buildConfig = true
         viewBinding = true
         compose = true
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
+            // Installable local validation build; not a production signing key.
+            signingConfig signingConfigs.debug
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
@@ -52,11 +66,11 @@ dependencies {
     implementation "androidx.appcompat:appcompat:1.6.1"
     implementation "androidx.constraintlayout:constraintlayout:2.1.4"
     implementation "com.google.android.material:material:1.10.0"
-    implementation "com.giphy.sdk:ui:2.5.3"
+    implementation "com.giphy.sdk:ui:2.5.4"
     implementation("androidx.media3:media3-exoplayer:1.1.1")
     implementation("androidx.media3:media3-ui:1.1.1")
     implementation 'com.github.bumptech.glide:glide:4.12.0'
-    implementation "com.squareup.leakcanary:leakcanary-android:2.7"
+    debugImplementation "com.squareup.leakcanary:leakcanary-android:2.7"
     implementation "com.github.savvyapps:ToggleButtonLayout:1.2.0"
     implementation "androidx.gridlayout:gridlayout:1.0.0"
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.5.0")
