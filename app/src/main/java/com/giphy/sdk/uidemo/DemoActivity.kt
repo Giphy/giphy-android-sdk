@@ -36,7 +36,7 @@ class DemoActivity : AppCompatActivity() {
     private var contentType = GPHContentType.gif
 
     //TODO: Set a valid API KEY
-    private val yourAPIKey = INVALID_KEY
+    private val yourAPIKey = BuildConfig.GIPHY_API_KEY
 
     private val player: GPHAbstractVideoPlayer = createVideoPlayer()
     private var clipsPlaybackSetting = SettingsDialogFragment.ClipsPlaybackSetting.INLINE
